@@ -6,11 +6,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const MAX_CHARS = 200;
-const TARGET_CHARS = 130; // margin under the gate, and punch over volume
+const TARGET_CHARS = 115; // margin under the gate, and punch over volume
 
 // Five drafts, scored by hand against the judge brief (subject, escalation,
 // earnest machine voice, brevity, one concrete tab). The pick is the last field.
+// Pass 2 (after re-reading the brief): the yearbook escalation was the
+// strongest; naming "the intern" makes tab 47 sharper and the line shorter.
 const DRAFTS: string[] = [
+  "I need one tab to fix 'teh' and 46 to rule out that the intern meant it; tab 47 is their high-school yearbook.",
   "I needed one tab to fix 'teh' and 46 to rule out that it was intentional; tab 47 is the author's high-school yearbook.",
   "Tab 1 fixes 'recieve'. Tabs 2-47 are the git blame, the author's LinkedIn and their wedding registry, in case it was a tribute.",
   "One tab fixed 'teh'; the other 46 are me reading Merriam-Webster's terms of service before I edit an English word.",
