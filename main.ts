@@ -9,10 +9,13 @@ const MAX_CHARS = 200;
 const TARGET_CHARS = 115; // margin under the gate, and punch over volume
 
 // Five drafts, scored by hand against the judge brief (subject, escalation,
-// earnest machine voice, brevity, one concrete tab). The pick is the last field.
+// earnest machine voice, brevity, one concrete tab). PICK indexes the chosen
+// draft; it is the first entry below.
 // Pass 2 (after re-reading the brief): the yearbook escalation was the
 // strongest; naming "the intern" makes tab 47 sharper and the line shorter.
+// Review fix: past tense and a lighter middle clause, so the tab count lands faster.
 const DRAFTS: string[] = [
+  "One tab fixed 'teh' and 46 checked if the intern meant it; tab 47 is their high-school yearbook.",
   "I need one tab to fix 'teh' and 46 to rule out that the intern meant it; tab 47 is their high-school yearbook.",
   "I needed one tab to fix 'teh' and 46 to rule out that it was intentional; tab 47 is the author's high-school yearbook.",
   "Tab 1 fixes 'recieve'. Tabs 2-47 are the git blame, the author's LinkedIn and their wedding registry, in case it was a tribute.",
@@ -28,7 +31,7 @@ if (chars < 1 || chars > TARGET_CHARS || chars > MAX_CHARS) {
   throw new Error(`entry is ${chars} chars; aim for at most ${TARGET_CHARS}, gate allows ${MAX_CHARS}`);
 }
 if (/[\r\n]/.test(line) || line.trim() === "") throw new Error("entry must be one non-blank line");
-if (!/47|tab/i.test(line)) throw new Error("entry must stay on 47 tabs and one typo");
+if (!/47/.test(line) || !/tab/i.test(line)) throw new Error("entry must stay on 47 tabs and one typo");
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
